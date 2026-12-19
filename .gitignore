@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.vercel/
+.private/
+.env*
+debug.log
+assets/foto/

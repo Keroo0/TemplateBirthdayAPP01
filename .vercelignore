@@ -1,0 +1,8 @@
+.private/
+.env*
+.vercel/
+/assets/
+debug.log
+README.md
+index.html
+AGENTS.md
