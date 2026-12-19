@@ -143,6 +143,8 @@ const teks = {
     zona: " WIB",
     buka: "Buka foto ",
     alt: "Selfie ",
+    hapus: "Hapus foto",
+    konfirmasiHapus: "Hapus foto ini? Tindakan ini tidak bisa dibatalkan.",
     foto: "foto"
   }
 };

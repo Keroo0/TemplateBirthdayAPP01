@@ -79,7 +79,7 @@ Undangan dan tombol kamera menjelaskan bahwa pembuat web bisa melihat setiap fot
 
 Setiap pengambilan ulang membuat berkas baru. **Unduh** dan **Bagikan** tetap tersedia jika penyimpanan server gagal.
 
-Server menerima JPEG 900 x 1125 hingga 2 MiB, lalu menyimpan ulang gambar tanpa metadata. Di Vercel, foto disimpan di Vercel Blob private store (`BLOB_READ_WRITE_TOKEN`). Di lokal, foto disimpan di `.private/selfies` sampai dihapus lewat File Explorer.
+Server menerima JPEG 900 x 1125 hingga 2 MiB, lalu menyimpan ulang gambar tanpa metadata. Di Vercel, foto disimpan di Vercel Blob private store (`BLOB_READ_WRITE_TOKEN`). Di lokal, foto disimpan di `.private/selfies`. Foto bisa dihapus lewat tombol Hapus foto di galeri atau File Explorer.
 
 ## Galeri pemilik
 
@@ -91,7 +91,7 @@ PIA_GALLERY_PASSWORD=ganti-dengan-kata-sandi-acak-yang-panjang
 
 Pada instalasi baru, isi variabel tersebut sebelum menjalankan server. Jangan bagikan `.env.local`. Jika kata sandi diganti, mulai ulang server.
 
-Foto terbaru muncul paling atas. **Muat ulang** mengambil daftar terbaru, ketuk foto untuk ukuran penuh, atau pilih **Unduh foto**. Sesi berlaku empat jam - pilih **Keluar** setelah selesai, terutama di perangkat bersama.
+Foto terbaru muncul paling atas. **Muat ulang** mengambil daftar terbaru, ketuk foto untuk ukuran penuh, pilih **Unduh foto**, atau **Hapus foto** untuk menghapus permanen. Sesi berlaku empat jam - pilih **Keluar** setelah selesai, terutama di perangkat bersama.
 
 Untuk penyimpanan alternatif, atur `PIA_SELFIE_DIR` ke folder privat persisten di luar direktori publik.
 

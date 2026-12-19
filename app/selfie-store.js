@@ -1,6 +1,6 @@
 import path from "node:path";
-import { mkdir, readdir, stat, readFile, lstat, writeFile } from "node:fs/promises";
-import { put, list, get } from "@vercel/blob";
+import { mkdir, readdir, stat, readFile, lstat, writeFile, unlink } from "node:fs/promises";
+import { put, list, get, del } from "@vercel/blob";
 
 export const selfieDir = path.resolve(process.env.PIA_SELFIE_DIR || ".private/selfies");
 export const photoName = /^\d{4}-\d{2}-\d{2}-[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\.jpg$/;
@@ -26,6 +26,18 @@ export async function readPhoto(name) {
     return await readFile(file);
   } catch {
     return null;
+  }
+}
+
+export async function deletePhoto(name) {
+  if (useBlob) {
+    await del(name);
+    return;
+  }
+  try {
+    await unlink(path.join(selfieDir,name));
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
   }
 }
 

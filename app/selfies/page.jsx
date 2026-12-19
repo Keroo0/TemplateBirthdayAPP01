@@ -1,7 +1,8 @@
 import teks from "../../teks";
 import { redirect } from "next/navigation";
 import { authorized, setSession } from "./session";
-import { listPhotos } from "../selfie-store";
+import { listPhotos, deletePhoto, photoName } from "../selfie-store";
+import DeletePhoto from "./DeletePhoto";
 import "./gallery.css";
 
 export const metadata = {title:teks.galeri.judul};
@@ -15,6 +16,15 @@ async function login(data) {
 async function logout() {
   "use server";
   await setSession(null);
+  redirect("/selfies");
+}
+
+async function remove(data) {
+  "use server";
+  if (!(await authorized())) redirect("/selfies");
+  const name = data.get("name");
+  if (typeof name !== "string" || !photoName.test(name)) return;
+  await deletePhoto(name);
   redirect("/selfies");
 }
 
@@ -51,6 +61,7 @@ export default async function Gallery({searchParams}) {
             </a>
             <time dateTime={new Date(time).toISOString()}>{date}</time>
             <a href={src} download={name}>{teks.galeri.unduh}</a>
+            <DeletePhoto action={remove} name={name} label={teks.galeri.hapus} confirmText={teks.galeri.konfirmasiHapus}/>
           </li>;
         })}</ul>}
     </>}
