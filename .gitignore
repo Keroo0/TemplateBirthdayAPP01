@@ -5,3 +5,6 @@ node_modules/
 .env*
 debug.log
 assets/foto/
+
+.vercel
+.env*

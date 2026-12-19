@@ -79,7 +79,7 @@ Undangan dan tombol kamera menjelaskan bahwa pembuat web bisa melihat setiap fot
 
 Setiap pengambilan ulang membuat berkas baru. **Unduh** dan **Bagikan** tetap tersedia jika penyimpanan server gagal.
 
-Server menerima JPEG 900 x 1125 hingga 2 MiB, lalu menyimpan ulang gambar tanpa metadata di `.private/selfies`. File tetap tersimpan sampai dihapus lewat File Explorer.
+Server menerima JPEG 900 x 1125 hingga 2 MiB, lalu menyimpan ulang gambar tanpa metadata. Di Vercel, foto disimpan di Vercel Blob private store (`BLOB_READ_WRITE_TOKEN`). Di lokal, foto disimpan di `.private/selfies` sampai dihapus lewat File Explorer.
 
 ## Galeri pemilik
 

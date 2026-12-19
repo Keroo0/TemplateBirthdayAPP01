@@ -1,8 +1,6 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
-import { selfieDir } from "../../selfie-store";
+import { savePhoto } from "../../selfie-store";
 
 export const runtime = "nodejs";
 const limit = 2 * 1024 * 1024;
@@ -36,9 +34,8 @@ export async function POST(request) {
   }
 
   try {
-    await mkdir(selfieDir, {recursive:true, mode:0o700});
     const name = new Date().toISOString().slice(0,10) + "-" + randomUUID() + ".jpg";
-    await writeFile(path.join(selfieDir, name), jpeg, {flag:"wx", mode:0o600});
+    await savePhoto(name, jpeg);
     return new Response(null, {status:201, headers:{"Cache-Control":"no-store"}});
   } catch {
     return reject(503);
